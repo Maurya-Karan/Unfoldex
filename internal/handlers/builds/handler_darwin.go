@@ -106,6 +106,11 @@ on run argv
 end run
 `
 
+// handlers_darwin.go
+func ClearTargetWindow() {
+	finderWinID.Store(0)
+}
+
 // Open navigates the active Finder window for real directories, and falls back
 // to macOS's `open` command for files, app bundles/packages, or closed windows.
 func Open(path string, isDir bool) error {

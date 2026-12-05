@@ -49,6 +49,11 @@ const swRestore = 9
 
 var expHWND atomic.Uintptr
 
+// handlers_windows.go
+func ClearTargetWindow() {
+	expHWND.Store(0)
+}
+
 func Open(path string, isDir bool) error {
 	if isDir {
 		if hwnd := expHWND.Load(); hwnd != 0 {
@@ -67,10 +72,10 @@ func Open(path string, isDir bool) error {
 
 // SelectedFolders returns the full paths of all real folders currently
 // highlighted inside the active File Explorer window.
-func SelectedFolders() ([]string, error) {
+func SelectedFolders() ([]string, bool, error) {
 	fg, _, _ := procGetForegroundWindow.Call()
 	if fg == 0 || !isExplorerWindow(fg) {
-		return nil, nil
+		return nil, false, nil
 	}
 	expHWND.Store(fg)
 	var selected []string
@@ -99,7 +104,7 @@ func SelectedFolders() ([]string, error) {
 		return nil
 	})
 
-	return selected, err
+	return selected, true, err
 }
 
 // Close releases the cached COM handle and shuts down the COM worker thread.

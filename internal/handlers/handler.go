@@ -10,8 +10,6 @@ import (
 	"gioui.org/app"
 	"gioui.org/io/key"
 	"gioui.org/io/system"
-	"github.com/gen2brain/beeep"
-
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
@@ -19,16 +17,11 @@ import (
 	"gioui.org/widget/material"
 )
 
-func Overlay(w *app.Window, th *material.Theme) error {
+func Overlay(w *app.Window, th *material.Theme, paths []string) error {
 	//ops are the operations from the UI
 	var ops op.Ops
 	var dirs *view.DirTree
 	w.Perform(system.ActionCenter)
-	paths, err := builds.SelectedFolders()
-	if err != nil {
-		beeep.Alert("Error Connecting with OS", err.Error(), "")
-		return err
-	}
 	dirs = scanner.Scan(paths)
 	ww, wh := dirs.PreferredSize()
 	w.Option(app.Size(ww, wh))

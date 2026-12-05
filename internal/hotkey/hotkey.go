@@ -11,6 +11,7 @@ import (
 	"gioui.org/font"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
+	"github.com/gen2brain/beeep"
 	"golang.design/x/hotkey"
 )
 
@@ -32,20 +33,26 @@ func ListenKey(pf *config.Platform) error {
 
 	for {
 		<-hk.Keydown()
-		if isOpen.CompareAndSwap(false, true) {
-			go func() {
-				defer isOpen.Store(false)
-				w := new(app.Window)
-				w.Option(app.Decorated(false))
-				w.Option(app.Title("DirRead"))
-				w.Option(app.MaxSize(unit.Dp(1600), unit.Dp(720)))
-				w.Option(app.MinSize(unit.Dp(300), unit.Dp(100)))
-				if err := handlers.Overlay(w, th); err != nil {
-					log.Fatal(err)
-				}
-			}()
+		paths, exp, err := builds.SelectedFolders()
+		if err != nil {
+			beeep.Alert("Error Getting the Folders", err.Error(), "")
+			return err
 		}
-		<-hk.Keyup()
+		if exp {
+			if isOpen.CompareAndSwap(false, true) {
+				go func() {
+					defer isOpen.Store(false)
+					w := new(app.Window)
+					w.Option(app.Decorated(false))
+					w.Option(app.Title("DirRead"))
+					w.Option(app.MaxSize(unit.Dp(1600), unit.Dp(720)))
+					w.Option(app.MinSize(unit.Dp(300), unit.Dp(100)))
+					if err := handlers.Overlay(w, th, paths); err != nil {
+						log.Fatal(err)
+					}
+				}()
+			}
+			<-hk.Keyup()
+		}
 	}
-
 }
