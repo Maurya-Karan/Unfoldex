@@ -597,7 +597,7 @@ func drawSectionContent(gtx C, th *material.Theme, secIdx int, entries []os.DirE
 
 					if until := dirs.copiedUntil[secIdx]; gtx.Now.Before(until) {
 						statusText = "Copied"
-						statusColor = color.NRGBA{R: 110, G: 215, B: 145, A: 255}
+						statusColor = color.NRGBA{R: 45, G: 135, B: 60, A: 255}
 						gtx.Execute(op.InvalidateCmd{At: until})
 					}
 

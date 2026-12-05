@@ -20,7 +20,7 @@ func getConfigPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(baseDir, "DirRead", "config.json"), nil
+	return filepath.Join(baseDir, "Unfoldex", "config.json"), nil
 }
 
 func MustLoad() *Platform {

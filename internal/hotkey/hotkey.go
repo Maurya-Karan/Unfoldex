@@ -1,10 +1,12 @@
 package hotkey
 
 import (
+	"context"
 	"dirread/internal/config"
 	"dirread/internal/handlers"
 	"dirread/internal/handlers/builds"
-	"log"
+
+	//	"log"
 	"sync/atomic"
 
 	"gioui.org/app"
@@ -15,16 +17,16 @@ import (
 	"golang.design/x/hotkey"
 )
 
-func ListenKey(pf *config.Platform) error {
+func ListenKey(ctx context.Context, pf *config.Platform) error {
 
 	mods, key := builds.GetKeys(pf.Hotkey)
 	hk := hotkey.New(mods, key)
 	err := hk.Register()
-	defer hk.Unregister()
 	if err != nil {
 		return err
 	}
-	log.Printf("Hotkey: %v (%s) is registered\n", hk, pf.Hotkey)
+	defer hk.Unregister()
+	//	log.Printf("Hotkey: %v (%s) is registered\n", hk, pf.Hotkey)
 
 	var isOpen atomic.Bool
 
@@ -32,27 +34,39 @@ func ListenKey(pf *config.Platform) error {
 	th.Face = font.Typeface("Segoe UI")
 
 	for {
-		<-hk.Keydown()
+		select {
+		case <-ctx.Done():
+			return nil
+		case _, ok := <-hk.Keydown():
+			if !ok {
+				return nil
+			}
+		}
+
 		paths, exp, err := builds.SelectedFolders()
 		if err != nil {
+			//	log.Printf("Error Fetching Folders: %v\n", err)
 			beeep.Alert("Error Getting the Folders", err.Error(), "")
-			return err
+		} else if exp && isOpen.CompareAndSwap(false, true) {
+			go func(selected []string) {
+				defer isOpen.Store(false)
+				w := new(app.Window)
+				w.Option(app.Decorated(false))
+				w.Option(app.Title("DirRead"))
+				w.Option(app.MaxSize(unit.Dp(1600), unit.Dp(720)))
+				w.Option(app.MinSize(unit.Dp(300), unit.Dp(100)))
+				if err := handlers.Overlay(w, th, selected); err != nil {
+					//	log.Printf("Overlay error: %v\n", err)
+					beeep.Alert("Overlay Error", err.Error(), "")
+				}
+			}(paths)
 		}
-		if exp {
-			if isOpen.CompareAndSwap(false, true) {
-				go func() {
-					defer isOpen.Store(false)
-					w := new(app.Window)
-					w.Option(app.Decorated(false))
-					w.Option(app.Title("DirRead"))
-					w.Option(app.MaxSize(unit.Dp(1600), unit.Dp(720)))
-					w.Option(app.MinSize(unit.Dp(300), unit.Dp(100)))
-					if err := handlers.Overlay(w, th, paths); err != nil {
-						log.Fatal(err)
-					}
-				}()
-			}
-			<-hk.Keyup()
+
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-hk.Keyup():
 		}
+
 	}
 }
