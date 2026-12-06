@@ -24,11 +24,11 @@ func main() {
 	go func() {
 		err := hotkey.ListenKey(ctx, pf)
 		if err != nil {
-			beeep.Alert("Hotkey Registration Failed", err.Error(), "")
+			beeep.Alert("Hotkey Registration Failed", err.Error(), "appicon.png")
 			//	log.Fatalf("hotkey listener failed: %v", err)
 		}
 		os.Exit(0)
 	}()
-	beeep.Notify("Hotkey Registered", "You can customize the hotkey in config.json following below path. \n C:\\Users\\<YOUR_USERNAME>\\AppData\\Roaming\\Unfoldex\\config.json", "")
+	beeep.Notify("Hotkey Registered", "You can customize the hotkey in config.json following below path. \n C:\\Users\\<YOUR_USERNAME>\\AppData\\Roaming\\Unfoldex\\config.json", "appicon.png")
 	app.Main()
 }

@@ -1,6 +1,6 @@
-go.mod
-go.sum
+
 .gitignore
 *.exe
-
+/cmd/Unfoldex/winres
+cmd/Unfoldex/rsrc_windows_amd64.syso
 /internal/cli
