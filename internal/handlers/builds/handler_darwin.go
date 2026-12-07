@@ -139,14 +139,14 @@ func Open(path string, isDir bool) error {
 
 // SelectedFolders returns the full paths of all real, non-package folders
 // currently highlighted inside the active Finder window (or on the Desktop).
-func SelectedFolders() ([]string, error) {
+func SelectedFolders() ([]string, bool, error) {
 	if C.dirread_is_finder_frontmost() == 0 {
-		return nil, nil
+		return nil, false, nil
 	}
 
 	out, err := runAppleScript(selectedFoldersScript)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
 	// osascript appends a single trailing newline; strip only that so folder names
@@ -154,7 +154,7 @@ func SelectedFolders() ([]string, error) {
 	out = strings.TrimSuffix(out, "\n")
 	out = strings.TrimSuffix(out, "\r")
 	if out == "" {
-		return nil, nil
+		return nil, false, nil
 	}
 
 	parts := strings.Split(out, recordSep)
@@ -165,7 +165,7 @@ func SelectedFolders() ([]string, error) {
 	finderWinID.Store(winID)
 
 	if len(parts) <= 1 {
-		return nil, nil
+		return nil, false, nil
 	}
 
 	selected := make([]string, 0, len(parts)-1)
@@ -179,7 +179,7 @@ func SelectedFolders() ([]string, error) {
 		}
 	}
 
-	return selected, nil
+	return selected, true, nil
 }
 
 // Close resets cached Finder window state.
