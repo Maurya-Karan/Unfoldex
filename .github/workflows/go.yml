@@ -1,0 +1,61 @@
+# This workflow will build a golang project
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
+
+name: macOS Build
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: 
+
+jobs:
+
+  build:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v4
+      with:
+        go-version-file: go.mod
+
+    - name: Build binary
+      env:
+        CGO_ENABLED: 1
+      run: go build -o Unfoldex ./cmd/Unfoldex
+
+    - name: Create .app bundle & Info.plist
+      run: |
+        mkdir -p Unfoldex.app/Contents/MacOS
+        mv Unfoldex Unfoldex.app/Contents/MacOS/Unfoldex
+
+        cat << 'EOF' > Unfoldex.app/Contents/Info.plist
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+        <dict>
+            <key>CFBundleName</key>
+            <string>Unfoldex</string>
+            <key>CFBundleExecutable</key>
+            <string>Unfoldex</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.mauryakaran.unfoldex</string>
+            <key>CFBundleVersion</key>
+            <string>1.0.0</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>NSAppleEventsUsageDescription</key>
+            <string>Unfoldex needs access to Finder to read selected folders and open directories in place.</string>
+        </dict>
+        </plist>
+        EOF
+
+        codesign --force --deep --sign - Unfoldex.app
+        zip -r Unfoldex-macos-arm64.zip Unfoldex.app
+
+    - name: Upload macOS build
+      uses: actions/upload-artifact@v4
+      with:
+        name: Unfoldex-macos-arm64
+        path: Unfoldex-macos-arm64.zip
