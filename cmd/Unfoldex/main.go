@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"fmt"
+
 	//	"log"
 	"os"
 	"os/signal"
@@ -29,6 +31,6 @@ func main() {
 		}
 		os.Exit(0)
 	}()
-	beeep.Notify("Hotkey Registered", "You can customize the hotkey in config.json following below path. \n C:\\Users\\<YOUR_USERNAME>\\AppData\\Roaming\\Unfoldex\\config.json", "appicon.png")
+	beeep.Notify(fmt.Sprint(pf.Hotkey, " : Hotkey Registered"), "You can customize the hotkey in config.json following below path.\n C:\\Users\\Your_Username\\AppData\\Roaming\\Unfoldex\\config.json", "appicon.png")
 	app.Main()
 }

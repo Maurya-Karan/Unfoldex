@@ -2,6 +2,7 @@
 .gitignore
 *.exe
 *.zip
+*.syso
 /cmd/Unfoldex/winres
 cmd/Unfoldex/rsrc_windows_amd64.syso
 /internal/cli

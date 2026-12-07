@@ -2,7 +2,7 @@
 
 **Peek inside multiple folders at once on Windows 11 and Windows 10 — without opening extra File Explorer windows or tabs.**
 
-Unfoldex is a lightweight, native folder preview utility that works like **Quick Look for folders**. Highlight one or more folders in Windows File Explorer, press `Ctrl + Shift + Space`, and instantly browse their contents side-by-side in a clean, scrollable overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today with **macOS (Finder)** and **Linux** support planned for future releases.
+Unfoldex is a lightweight, native folder preview utility that works like **Quick-Look for folders**. Highlight one or more folders in Windows File Explorer, press `Ctrl + Shift + Space`, and instantly browse their contents side-by-side in a clean, scrollable overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today with **macOS (Finder)** and **Linux** support planned for future releases.
 
 <!-- Replace with a 10–15s GIF or screenshot of Unfoldex previewing everyday folders -->
 <!-- ![Unfoldex previewing multiple folders side-by-side in Windows 11 File Explorer](assets/demo.gif) -->
@@ -13,6 +13,7 @@ Unfoldex is a lightweight, native folder preview utility that works like **Quick
 
 - **Multi-Folder Side-by-Side Preview:** Select multiple folders in File Explorer and inspect all of them at once in an adaptive grid—no more clicking back and forth through nested directories.
 - **Instant Global Hotkey:** Press `Ctrl + Shift + Space` from any File Explorer window to trigger the preview overlay immediately.
+- **Customizable Hotkey:** Not a fan of `Ctrl+Shift+Space`? You can remap the global hotkey in your `config.json` file.
 - **One-Click Path Copy:** Left-click any file, subfolder, or folder header inside the preview to copy its full path straight to your clipboard.
 - **Direct File Explorer Navigation:** Right-click any folder in the overlay to navigate your active File Explorer window directly into it, or right-click any file to open it in its default app.
 - **Quick Dismiss:** Press `Esc` or click anywhere outside the overlay to close it instantly.
@@ -27,6 +28,10 @@ Unfoldex is a lightweight, native folder preview utility that works like **Quick
 2. Press **`Ctrl + Shift + Space`**.
 3. Scroll through the contents of each selected folder inside the floating preview overlay.
 4. Use the quick actions below, or press **`Esc`** / click outside to dismiss.
+5. If you want to change the hotkey, follow the path below and edit the config.json file.
+**`C:\Users\Your_Username\AppData\Roaming\Unfoldex`**
+6. To change the hotkey, edit `config.json`. Your shortcut must include at least one **modifier key** (e.g., `Ctrl`, `Shift`, `Alt`) and one **key** (e.g., `Space`, `A`–`Z`).
+
 
 | Action | Control |
 | :--- | :--- |
