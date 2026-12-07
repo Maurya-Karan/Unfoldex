@@ -29,8 +29,8 @@ import (
 )
 
 const (
-	scriptTimeout = 2 * time.Second
-	openTimeout   = 5 * time.Second
+	scriptTimeout = 8 * time.Second
+	openTimeout   = 10 * time.Second
 	recordSep     = "\x1e"
 )
 

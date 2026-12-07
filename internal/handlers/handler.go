@@ -38,7 +38,7 @@ func Overlay(w *app.Window, th *material.Theme, paths []string) error {
 		switch e := w.Event().(type) {
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, e)
-			paint.FillShape(gtx.Ops, color.NRGBA{R: 23, G: 23, B: 23, A: 255}, clip.Rect{Max: gtx.Constraints.Max}.Op())
+			paint.FillShape(gtx.Ops, color.NRGBA{R: 26, G: 26, B: 28, A: 255}, clip.Rect{Max: gtx.Constraints.Max}.Op())
 			for {
 				ev, ok := gtx.Event(key.Filter{
 					Name:     key.NameEscape,

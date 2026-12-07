@@ -44,11 +44,11 @@ const (
 	borderDp        = 0
 	headerGapDp     = 6
 	scrollbarLaneDp = 8
-	outerPadDp      = 8
+	outerPadDp      = 0
 	secGapDp        = 4
 	masonryCols     = 5 // Change to 3, 4, 5, or 6 freely
 	masonryMaxRows  = 4
-	secCR           = 2
+	secCR           = 0
 	minWinWDp       = 300
 	maxWinWDp       = 1600
 	minWinHDp       = 100
@@ -408,8 +408,8 @@ func drawColumn(gtx C, th *material.Theme, indices []int, actualCols int, dirs *
 }
 
 func drawSectionCard(gtx C, th *material.Theme, secIdx int, entries []os.DirEntry, cols int, dirs *DirTree) D {
-	radius := gtx.Dp(unit.Dp(10))
-	cardBg := color.NRGBA{R: 35, G: 35, B: 35, A: 255}
+	radius := gtx.Dp(unit.Dp(0))
+	cardBg := color.NRGBA{R: 40, G: 40, B: 40, A: 255}
 	borderColor := color.NRGBA{R: 180, G: 180, B: 180, A: 150}
 
 	card := func(gtx C) D {
