@@ -23,7 +23,7 @@ import (
 	"time"
 	"unsafe"
 
-	"dirread/internal/handlers/types"
+	"dirread/internal/types"
 
 	"golang.design/x/hotkey"
 )
