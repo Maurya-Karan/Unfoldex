@@ -34,6 +34,19 @@ const (
 	recordSep     = "\x1e"
 )
 
+var modifier = map[string]hotkey.Modifier{
+	"ctrl":    hotkey.ModCtrl,
+	"control": hotkey.ModCtrl,
+	"shift":   hotkey.ModShift,
+	"alt":     hotkey.ModOption,
+	"option":  hotkey.ModOption,
+	"opt":     hotkey.ModOption,
+	"cmd":     hotkey.ModCmd,
+	"command": hotkey.ModCmd,
+	"win":     hotkey.ModCmd,
+	"super":   hotkey.ModCmd,
+}
+
 // finderWinID caches the active Finder window ID captured during SelectedFolders
 // (macOS equivalent of expHWND on Windows). Values <= 0 mean Desktop/no window.
 var finderWinID atomic.Int64
@@ -198,7 +211,7 @@ func GetKeys(s string) ([]hotkey.Modifier, hotkey.Key) {
 
 	for _, hk := range hks {
 		hk = strings.TrimSpace(hk)
-		if res, exists := types.Modifier[hk]; exists {
+		if res, exists := modifier[hk]; exists {
 			mods = append(mods, res)
 		} else if res, exists := types.KeyMap[hk]; exists && !keyFound {
 			key = res

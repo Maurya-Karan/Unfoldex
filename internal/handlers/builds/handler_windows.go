@@ -25,6 +25,15 @@ type comJob struct {
 	done chan error
 }
 
+var modifier = map[string]hotkey.Modifier{
+	"ctrl":    hotkey.ModCtrl,
+	"control": hotkey.ModCtrl,
+	"shift":   hotkey.ModShift,
+	"alt":     hotkey.ModAlt,
+	"win":     hotkey.ModWin,
+	"super":   hotkey.ModWin,
+}
+
 var (
 	mu      sync.Mutex
 	jobs    chan comJob
@@ -502,7 +511,7 @@ func GetKeys(s string) ([]hotkey.Modifier, hotkey.Key) {
 	var key hotkey.Key
 	for _, hk := range hks {
 
-		if res, exists := types.Modifier[hk]; exists {
+		if res, exists := modifier[hk]; exists {
 			mods = append(mods, res)
 		} else if res, exists := types.KeyMap[hk]; exists {
 			key = res

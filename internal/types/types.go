@@ -12,15 +12,6 @@ type ActionItem struct {
 	Btn     widget.Clickable
 }
 
-var Modifier = map[string]hotkey.Modifier{
-	"ctrl":    hotkey.ModCtrl,
-	"control": hotkey.ModCtrl,
-	"shift":   hotkey.ModShift,
-	"alt":     hotkey.ModAlt,
-	"win":     hotkey.ModWin,
-	"super":   hotkey.ModWin,
-}
-
 var KeyMap = map[string]hotkey.Key{
 	// Special & Navigation Keys
 	"space":  hotkey.KeySpace,
