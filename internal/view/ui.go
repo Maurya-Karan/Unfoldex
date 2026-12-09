@@ -40,12 +40,12 @@ const (
 	tileWDp         = 100
 	tileHDp         = 98
 	tileGapDp       = 2
-	cardPadDp       = 6
+	cardPadDp       = 4
 	borderDp        = 0
 	headerGapDp     = 6
 	scrollbarLaneDp = 8
-	outerPadDp      = 0
-	secGapDp        = 4
+	outerPadDp      = 8
+	secGapDp        = 6
 	masonryCols     = 5 // Change to 3, 4, 5, or 6 freely
 	masonryMaxRows  = 4
 	secCR           = 0
@@ -408,7 +408,7 @@ func drawColumn(gtx C, th *material.Theme, indices []int, actualCols int, dirs *
 }
 
 func drawSectionCard(gtx C, th *material.Theme, secIdx int, entries []os.DirEntry, cols int, dirs *DirTree) D {
-	radius := gtx.Dp(unit.Dp(0))
+	radius := gtx.Dp(unit.Dp(6))
 	cardBg := color.NRGBA{R: 40, G: 40, B: 40, A: 255}
 	borderColor := color.NRGBA{R: 180, G: 180, B: 180, A: 150}
 
@@ -496,7 +496,8 @@ func drawPathPill(gtx C, th *material.Theme, secIdx int, textColor color.NRGBA, 
 	lblGtx.Constraints.Max.X = max(0, gtx.Constraints.Max.X-padX*2)
 
 	macro := op.Record(gtx.Ops)
-	lbl := material.Body2(th, dirs.Paths[secIdx])
+	_, name := filepath.Split(dirs.Paths[secIdx])
+	lbl := material.Body2(th, name)
 	lbl.Color = textColor
 	lbl.MaxLines = 1
 	lblDims := lbl.Layout(lblGtx)
