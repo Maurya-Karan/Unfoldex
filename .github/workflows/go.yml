@@ -23,7 +23,11 @@ jobs:
     - name: Build binary
       env:
         CGO_ENABLED: 1
-      run: go build -o Unfoldex ./cmd/Unfoldex
+      run: |
+        GOARCH=arm64 go build -o Unfoldex-arm64 ./cmd/Unfoldex
+        GOARCH=amd64 go build -o Unfoldex-amd64 ./cmd/Unfoldex
+        lipo -create -output Unfoldex Unfoldex-arm64 Unfoldex-amd64
+        lipo -info Unfoldex
 
     - name: Create .app bundle & Info.plist
       run: |
