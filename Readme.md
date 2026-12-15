@@ -4,8 +4,6 @@
 
 Unfoldex is a lightweight, native folder preview utility that works like **Quick-Look for folders**. Highlight one or more folders in Windows File Explorer, press `Ctrl + Shift + Space` (Customizable), and instantly browse, traverse, and search their contents side-by-side in a clean, keyboard-friendly overlay. Built on a cross-platform Go and Gio core, Unfoldex is available for Windows today with **macOS (Finder)** and **Linux** support planned for future releases.
 
-<!-- Replace with a 10–15s GIF or screenshot of Unfoldex previewing everyday folders -->
-<!-- ![Unfoldex previewing multiple folders side-by-side in Windows 11 File Explorer](assets/demo.gif) -->
 
 ![Multiple Folders in one place](assets/s1.png)
 
