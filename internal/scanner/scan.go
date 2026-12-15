@@ -6,17 +6,37 @@ import (
 )
 
 func Scan(paths []string) *view.DirTree {
-	var sfolder [][]os.DirEntry
+	validPaths := make([]string, 0, len(paths))
+	sfolder := make([][]view.CompactEntry, 0, len(paths))
+
 	for _, dir := range paths {
-		dirs, err := os.ReadDir(dir)
+		compact, err := ScanOne(dir)
 		if err != nil {
 			continue
 		}
-		sfolder = append(sfolder, dirs)
+		validPaths = append(validPaths, dir)
+		sfolder = append(sfolder, compact)
 	}
-	//	dirs, err := os.ReadDir(wd)
+
 	return &view.DirTree{
-		Paths: paths,
+		Paths: validPaths,
 		Dirs:  sfolder,
 	}
+}
+
+func ScanOne(dir string) ([]view.CompactEntry, error) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+
+	compact := make([]view.CompactEntry, 0, len(entries))
+	for _, entry := range entries {
+		compact = append(compact, view.CompactEntry{
+			Name:  entry.Name(),
+			IsDir: entry.IsDir(),
+		})
+	}
+	// Keep your existing directory-first sorting here if scanner handles it
+	return compact, nil
 }
