@@ -40,7 +40,7 @@ Unfoldex will now start automatically in the background whenever you sign in. Yo
 
 ---
 
-![Product-demo](assets/v1.gif)
+![Product-demo](assets/v1.GIF)
 
 
 ## How to Use
