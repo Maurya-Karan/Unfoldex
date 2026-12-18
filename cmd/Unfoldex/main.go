@@ -1,8 +1,24 @@
+// Unfoldex - A lightweight cross-platform multi-folder Quick Look preview utility.
+// Copyright (C) 2026 Karan Maurya
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, version 3 of the License.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Contact: https://mauryakaran.com
+
 package main
 
 import (
 	"context"
-	"fmt"
 
 	//	"log"
 	"os"
@@ -31,6 +47,6 @@ func main() {
 		}
 		os.Exit(0)
 	}()
-	beeep.Notify(fmt.Sprint(pf.Hotkey, " : Hotkey Registered"), "You can customize the hotkey in config.json following below path.\n C:\\Users\\Your_Username\\AppData\\Roaming\\Unfoldex\\config.json", "appicon.png")
+	beeep.Notify(pf.Hotkey, "Hotkey Registered.\nYou can customize the hotkey in config.json file.", "appicon.png")
 	app.Main()
 }

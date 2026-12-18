@@ -101,5 +101,8 @@ No. Because Unfoldex is compiled as a native Go executable with an event-driven 
 
 ## License
 
-This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-Free for personal and noncommercial use; commercial use and resale are prohibited.
+Copyright (C) 2026 Karan Maurya.
+
+Unfoldex is licensed under the **GNU General Public License v3.0 only** (`GPL-3.0-only`). See the [LICENSE](./LICENSE) file for the full text.
+
+*Note: This license applies to the source code and distributed binaries. The **Unfoldex** name and logo are not licensed under the GPL and may not be used to represent unofficial forks or modified builds as official releases.*

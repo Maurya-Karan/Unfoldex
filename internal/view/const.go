@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Karan Maurya
+
 package view
 
 import "time"
@@ -17,7 +20,7 @@ const (
 	masonryMaxRows  = 4
 	secCR           = 2
 	minWinWDp       = 300
-	maxWinWDp       = 1600
+	maxWinWDp       = 1440
 	minWinHDp       = 100
 	maxWinHDp       = 720
 

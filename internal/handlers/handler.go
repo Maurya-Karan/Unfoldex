@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Karan Maurya
+
 package handlers
 
 import (
@@ -43,13 +46,13 @@ func Overlay(w *app.Window, th *material.Theme, paths []string) error {
 	}
 	history := make([]sectionHistory, len(currentPaths))
 
-	resizeToFit := func(center bool) {
+	resizeToFit := func() {
 		ww, wh := dirs.PreferredSize()
 		// Clamp ww, wh against your monitor work-area bounds here
 		w.Option(app.Size(ww, wh))
-		if center {
-			w.Perform(system.ActionCenter)
-		}
+		// if center {
+		w.Perform(system.ActionCenter)
+		// }
 		w.Invalidate()
 	}
 
@@ -70,7 +73,7 @@ func Overlay(w *app.Window, th *material.Theme, paths []string) error {
 
 		currentPaths[secIdx] = targetPath
 		dirs.UpdateSection(secIdx, targetPath, entries)
-		resizeToFit(false)
+		resizeToFit()
 		return true
 	}
 
@@ -141,7 +144,7 @@ func Overlay(w *app.Window, th *material.Theme, paths []string) error {
 	}
 
 	bindCallbacks()
-	resizeToFit(true)
+	resizeToFit()
 
 	for {
 		switch e := w.Event().(type) {

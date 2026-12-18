@@ -7,3 +7,4 @@
 cmd/Unfoldex/rsrc_windows_amd64.syso
 /internal/cli
 /internal/view/Lockup
+/dist

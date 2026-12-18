@@ -1,11 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Karan Maurya
+
 //go:build darwin
 
 #import <Cocoa/Cocoa.h>
 #import <dispatch/dispatch.h>
 
-// dirread_is_finder_frontmost returns 1 if Finder is currently the active app.
-// NSWorkspace.frontmostApplication is not thread-safe, so background callers
-// hop to the main queue where Gio's app.Main() runs the Cocoa event loop.
+
 int dirread_is_finder_frontmost(void) {
     __block int result = 0;
     void (^check)(void) = ^{

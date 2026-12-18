@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Karan Maurya
+
 package view
 
 import (
@@ -58,12 +61,12 @@ var uiColors = struct {
 	ScrollThumbHover color.NRGBA
 }{
 	CardBg:           color.NRGBA{R: 28, G: 30, B: 35, A: 255},
-	CardBorderActive: color.NRGBA{R: 52, G: 56, B: 66, A: 255},
+	CardBorderActive: color.NRGBA{R: 68, G: 78, B: 90, A: 255},
 	TileHover:        color.NRGBA{R: 42, G: 45, B: 53, A: 255},
 	TilePress:        color.NRGBA{R: 54, G: 58, B: 68, A: 255},
 	TileContext:      color.NRGBA{R: 35, G: 38, B: 45, A: 255},
-	BorderSubtle:     color.NRGBA{R: 56, G: 61, B: 74, A: 255},
-	BorderFocus:      color.NRGBA{R: 98, G: 106, B: 124, A: 255},
+	BorderSubtle:     color.NRGBA{R: 56, G: 61, B: 64, A: 255},
+	BorderFocus:      color.NRGBA{R: 68, G: 60, B: 92, A: 255},
 
 	TextPrimary:   color.NRGBA{R: 234, G: 237, B: 242, A: 255},
 	TextSecondary: color.NRGBA{R: 162, G: 168, B: 182, A: 255},

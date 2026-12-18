@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Karan Maurya
+
 //go:build darwin
 
 package builds
